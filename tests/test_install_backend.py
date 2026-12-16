@@ -64,6 +64,6 @@ class FirstInstallBackendTests(unittest.TestCase):
  def test_dry_run_reports_backend_without_creating_configuration(self):
   with tempfile.TemporaryDirectory() as d:
    root=self.prepare(d);module=self.module(root)
-   for option,expected in [([], 'codex'),(['--ai-backend','openai'],'openai'),(['--ai-backend','deepseek'],'deepseek')]:
+   for option,expected in [([], 'codex'),(['--ai-backend','openai'],'openai'),(['--ai-backend','deepseek'],'deepseek'),(['--ai-backend','claude'],'claude')]:
     report=self.invoke(module,['--dry-run',*option]);self.assertEqual(report['ai_backend'],expected);self.assertFalse(report['writes'])
    self.assertFalse((root/'runtime').exists());self.assertFalse((root/'app/assistant_backend.json').exists())

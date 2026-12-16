@@ -97,6 +97,9 @@ def answer(question, history=None, retry_transcription=None):
     if backend=='codex':
         from codex_backend import answer as codex_answer
         return codex_answer(question,history=history)
+    if backend=='claude':
+        from claude_backend import answer as claude_answer
+        return claude_answer(question,history=history)
     if backend!='deepseek':
         raise ValueError('Unknown assistant backend')
     return _deepseek_answer(question,history=history)

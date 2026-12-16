@@ -49,7 +49,7 @@ def message_catalog():
 def message(error,provider='openai',language='pl',action_started=False):
  values=message_catalog();code=language.lower().replace('_','-').split('-')[0] if isinstance(language,str) else 'en'
  messages=values.get(code,values['en']);key='action_uncertain' if action_started else classify(error,provider)['error_code']
- return messages[key].format(provider='DeepSeek' if provider=='deepseek' else 'OpenAI')
+ return messages[key].format(provider={'deepseek':'DeepSeek','claude':'Claude'}.get(provider,'OpenAI'))
 
 
 def _identity(root,provider):

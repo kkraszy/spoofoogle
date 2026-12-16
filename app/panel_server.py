@@ -232,6 +232,12 @@ class Handler(BaseHTTPRequestHandler):
                 from api_model_catalog import available_models
                 return self.reply(200,available_models(self.server.root,key=data.get('api_key'),provider=data.get('provider')))
             except ValueError as error:return self.reply(400,{'error':str(error)})
+        if path=='/api/stt':
+            try:
+                from cloud_stt import save
+                return self.reply(200,{'ai_backend':save(self.server.root,data)})
+            except ValueError as error:return self.reply(400,{'error':str(error)})
+            except Exception:return self.reply(500,{'error':'Nie udało się potwierdzić ustawień rozpoznawania mowy.'})
         if path in ('/api/ai','/api/ai/check'):
             try:
                 from ai_backend_settings import save,check

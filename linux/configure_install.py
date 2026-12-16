@@ -8,7 +8,7 @@ from speech_languages import PROFILES,WHISPER_MODELS,installation_preferences,no
 
 def choices(argv=None):
  parser=argparse.ArgumentParser(description=__doc__)
- parser.add_argument('--ai-backend',choices=('codex','openai','deepseek'),default='codex')
+ parser.add_argument('--ai-backend',choices=('codex','claude','openai','deepseek'),default='codex')
  parser.add_argument('--speech-language',default='en')
  parser.add_argument('--whisper-language')
  parser.add_argument('--whisper-model',choices=WHISPER_MODELS,default='base')

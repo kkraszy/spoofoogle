@@ -93,6 +93,7 @@ Choose the provider **and model together in AI Assistant → Connections**. This
 | Backend | Configuration | Balance and limits |
 | --- | --- | --- |
 | **Codex CLI**, default | Sign in with your own supported ChatGPT account; select from the CLI model list | Actual quota windows/reset times, plus daily and last-seven-day token activity when supported |
+| **Claude Code** | Sign in on the server with `claude auth login`; choose Haiku, Sonnet or Opus | Uses your Claude plan limits; check them in your Claude account |
 | **OpenAI API** | Save an OpenAI API key and choose an available model | OpenAI billing link; no balance read with a standard project key |
 | **DeepSeek API** | Save a separate DeepSeek key and choose an available model; initially `deepseek-flash` | On-demand account balance and currency |
 

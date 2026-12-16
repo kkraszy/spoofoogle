@@ -170,3 +170,15 @@ Muzyka pozwala też jawnie nadpisać język rozpoznawanych komend. Fakty domu, w
 Fabryczne instrukcje są w `app/voice_agent/AGENTS.KOD.md` i `instructions.KOD.json`. Komunikaty API i słownictwo ponownego rozpoznawania są w `app/assets/speech_messages/`. Należą do manifestu kodu i identyfikatora wersji procesu. Własne zmiany pozostają w prywatnej konfiguracji; aktualizator je zachowuje.
 
 Gotowe komunikaty głosowe są w `app/assets/speech_messages/system.json`, pod stałymi identyfikatorami, z tłumaczeniami PL/EN/DE/FR/ES/IT/NL. `speech_system_messages.py` tylko wczytuje i sprawdza katalog, wybiera język odpowiedzi oraz wstawia argumenty szablonu, np. `count` i `owners`. Treść, interpunkcja i odstępy pozostają zachowane. Kod wywołujący używa identyfikatorów zamiast polskich zdań. Brak zestawu języka oznacza EN; nieznany identyfikator wywołuje błąd zamiast trafiać do wypowiedzi. To plik kodu zarządzanego aktualizacjami, osobny od własnych komend i instrukcji użytkownika.
+
+## Claude Code
+
+Na serwerze zainstaluj [Claude Code](https://code.claude.com/docs/en/setup) i zaloguj się poleceniem `claude auth login`, na koncie użytkownika, który uruchamia Spoofoogle. W **Asystent AI → Połączenia** wybierz **Claude Code**, model (domyślnie Haiku) i zapisz. Zapis sprawdza logowanie, bez zadawania pytania modelowi.
+
+Pytania korzystają z limitów abonamentu Claude. Zmienna `ANTHROPIC_API_KEY` jest celowo pomijana, aby nie naliczać opłat za API. Claude ma dostęp tylko do wyszukiwania w internecie i narzędzi `ha_search`, `ha_get_state`, `ha_call_service`, `ha_list_floors_areas` i `ha_get_skill_guide`; nie ma dostępu do plików ani terminala. Dla każdego działającego głośnika czeka w tle jeden gotowy proces Claude Code, który zajmuje pamięć RAM.
+
+## Rozpoznawanie mowy przez Groq
+
+W **Mowa i pokoje → Głos → Zamiana mowy na tekst** wybierz **Groq API**, wklej klucz z [konsoli Groq](https://console.groq.com/keys) i zapisz. Wybór dotyczy wszystkich głośników. Używany jest model `whisper-large-v3-turbo`, a przy ponownej próbie rozpoznania `whisper-large-v3`.
+
+Lokalny model Whisper nadal jest potrzebny: przejmuje rozpoznawanie, gdy Groq nie odpowiada. Po błędzie Groq jest pomijany przez 60 sekund.

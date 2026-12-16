@@ -52,7 +52,7 @@ def metric(root,kind,report):
         'speech_regions','voiced_seconds','history_messages','error_type','terminal_submitted',
         'elapsed_seconds','processing_keepalive_pings','quiet_end_reason',
         'arbitration_winner','arbitration_reason','capture_seconds','transcript_saved_at','transcript_expires_at',
-        'native_timer_operation','native_timer_delivery','stt_rejected','stt_uncertain','stt_min_logprob','stt_max_no_speech_prob','stt_retry_used','stt_retry_accepted','packet_count','compared_packet_count',
+        'native_timer_operation','native_timer_delivery','stt_engine','stt_rejected','stt_uncertain','stt_min_logprob','stt_max_no_speech_prob','stt_retry_used','stt_retry_accepted','packet_count','compared_packet_count',
         'identical_packet_extras','adjacent_identical_packets','stt_segments','speech_delivery_mode','endpoint','streamed_audio'),
         'stt_diagnostic':('stream','sequence','comparison','seconds','full_audio_seconds','cropped_audio_seconds',
             'full_segments','comparison_segments','nonquiet_pcm_blocks','identical_nonquiet_pcm_extras'),

@@ -160,6 +160,9 @@ def get_settings(root=ROOT):
     if backend in ('openai','deepseek'):
         from ai_backend_settings import config as api_config
         model=api_config(root)['model']
+    if backend=='claude':
+        from ai_backend_settings import claude_model
+        model=claude_model(root)
     return {'device':{'name':device.get('name','Google Home Mini'),'room':device.get('room',''),
             'ip':device.get('ip_address','')},'agent':agent,'model':model,'backend':backend,
         'local_first':ha.get('enabled') is True,

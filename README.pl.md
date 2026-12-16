@@ -87,6 +87,7 @@ Dostawcę **i model wybierasz razem w Asystent AI → Połączenia**. Ten wybór
 | Backend | Konfiguracja | Saldo i limity |
 | --- | --- | --- |
 | **Codex CLI**, domyślny | Zaloguj własne obsługiwane konto ChatGPT; wybierz model z listy CLI | Rzeczywiste okna limitów/odnowienia oraz tokeny dziś i z ostatnich siedmiu dni, jeśli CLI je udostępnia |
+| **Claude Code** | Zaloguj się na serwerze poleceniem `claude auth login`; wybierz Haiku, Sonnet lub Opus | Korzysta z limitów abonamentu Claude; zużycie sprawdzisz na koncie Claude |
 | **OpenAI API** | Zapisz klucz OpenAI API i wybierz dostępny model | Link do rozliczeń OpenAI; bez odczytu salda zwykłym kluczem projektu |
 | **DeepSeek API** | Zapisz osobny klucz DeepSeek i wybierz dostępny model; początkowo `deepseek-flash` | Saldo i waluta konta odczytywane na żądanie |
 

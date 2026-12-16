@@ -170,3 +170,15 @@ Music also supports an explicit recognition-language override. Household facts, 
 Factory instructions live in `app/voice_agent/AGENTS.CODE.md` and `instructions.CODE.json`. API error texts and recognition retry vocabulary are in `app/assets/speech_messages/`. They belong to the managed source manifest and worker fingerprint. User edits remain in private configuration; the updater preserves them.
 
 Spoken system messages are in `app/assets/speech_messages/system.json`, with stable identifiers and PL/EN/DE/FR/ES/IT/NL translations. `speech_system_messages.py` only loads/validates the catalog, selects the response language and inserts bounded template arguments such as `count` and `owners`. Message content, punctuation and spaces are preserved. Caller code uses identifiers instead of Polish sentences. Missing language catalogs use EN; unknown message IDs fail rather than being spoken. This is managed source, not a replacement for the user's command or instruction settings.
+
+## Claude Code
+
+Install [Claude Code](https://code.claude.com/docs/en/setup) on the server and run `claude auth login` as the user that runs Spoofoogle. In **AI Assistant → Connections**, choose **Claude Code** and a model (Haiku by default), then save. Saving checks the sign-in without sending a question to the model.
+
+Questions use your Claude plan limits. `ANTHROPIC_API_KEY` is deliberately ignored so that API charges are not incurred. Claude can only use web search and the `ha_search`, `ha_get_state`, `ha_call_service`, `ha_list_floors_areas` and `ha_get_skill_guide` tools; it has no file or terminal access. One prepared Claude Code process waits in the background for each running speaker and uses RAM.
+
+## Speech recognition with Groq
+
+In **Speech and rooms → Voice → Speech to text**, choose **Groq API**, paste a key from the [Groq console](https://console.groq.com/keys) and save. The choice applies to all speakers. Recognition uses `whisper-large-v3-turbo`, and `whisper-large-v3` when an utterance is retried.
+
+The local Whisper model is still required: it takes over when Groq does not respond. After an error, Groq is skipped for 60 seconds.

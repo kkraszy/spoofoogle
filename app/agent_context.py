@@ -91,7 +91,7 @@ def effective(root,*,backend=None):
  from ai_backend_settings import config
  from assistant_instruction_catalog import catalog
  backend=backend or config(root)['backend']
- policy=(catalog(selected(root))['api_policy']+'\n\n') if backend in ('openai','deepseek') else ''
+ policy=(catalog(selected(root))['api_policy']+'\n\n') if backend in ('openai','deepseek','claude') else ''
  facts=load(root)
  return {'configured_context':{key:facts[key] for key in LIMITS},'current_voice_device':device(root),
          'speech_language':selected(root),'assistant_preferences':preferences(root),'system_instructions':policy+instructions(root)+'\n\n'+instruction(root)+'\n\n'+presentation_instruction(root,selected(root))}

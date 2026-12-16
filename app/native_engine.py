@@ -30,6 +30,7 @@ from speaker_echo import AssistantEcho,match as match_speaker_echo,remember as r
 from local_voice_commands import matches as command_matches
 from cast_offline_reference_sender import canonical_frame
 from privacy import metric,save_recording,temp_root
+from ai_backend_settings import config as load_backend
 from speech_preferences import DEFAULT_PROMPT,load as load_speech_preferences
 from voice_agent_budget import cancellation_scope,check_cancelled,VoiceTurnCancelled
 
@@ -52,6 +53,9 @@ class Engine:
         if backend_file.exists() and json.loads(backend_file.read_text(encoding='utf-8-sig')).get('backend')=='codex':
             from codex_session import warm
             warm()
+        if load_backend(ROOT)['backend']=='claude':
+            from claude_backend import warm as warm_claude
+            warm_claude()
         self.header = (SOURCE / 'mic_flac_header.bin').read_bytes()
         self.whisper_model_name=load_speech_preferences(ROOT)['whisper_model']
         model_path=ROOT.parent/'models'/('whisper-'+self.whisper_model_name)
@@ -69,6 +73,17 @@ class Engine:
         self._closed = False
         from configuration_contract import Observer
         self.configuration_observer=Observer(ROOT)
+
+    def _transcribe(self, pcm, report, *, beam_size, retry=False):
+        settings=load_speech_preferences(ROOT);language=transcription_language(settings)
+        import cloud_stt
+        segments=cloud_stt.transcribe(ROOT,pcm,language=language,prompt=settings['whisper_prompt'],retry=retry)
+        report['stt_engine']='groq' if segments is not None else 'local_fallback' if cloud_stt.enabled(ROOT) else 'local'
+        if segments is not None:return segments
+        segments,_=self.model.transcribe(pcm,language=language,beam_size=beam_size,
+            temperature=0,max_new_tokens=128,condition_on_previous_text=False,
+            initial_prompt=settings['whisper_prompt'],vad_filter=False)
+        return list(segments)
 
     def question(self, request_frame, output, stream, sequence):
         with cancellation_scope(getattr(output,'cancelled',None)):
@@ -187,11 +202,7 @@ class Engine:
                 # The Mini must receive processing feedback during STT too.
                 # A short/noisy utterance can make Whisper take longer than AI.
                 with ProcessingHeartbeat(tracked,stream) as heartbeat:
-                    segments, _ = self.model.transcribe(pcm, language=transcription_language(load_speech_preferences(ROOT)), beam_size=load_speech_preferences(ROOT)['whisper_beam_size'],
-                        temperature=0, max_new_tokens=128, condition_on_previous_text=False,
-                        initial_prompt=load_speech_preferences(ROOT)['whisper_prompt'],
-                        vad_filter=False)
-                    segments = list(segments)
+                    segments = self._transcribe(pcm,report,beam_size=load_speech_preferences(ROOT)['whisper_beam_size'])
                     check_cancelled()
                     if stt_diagnostics_active(ROOT):
                         from stt_diagnostics import segment_summary
@@ -261,10 +272,7 @@ class Engine:
                             first=question
                             retry_started=time.monotonic()
                             try:
-                                retry_segments,_=self.model.transcribe(pcm,language=transcription_language(load_speech_preferences(ROOT)),beam_size=5,
-                                    temperature=0,max_new_tokens=128,condition_on_previous_text=False,
-                                    initial_prompt=load_speech_preferences(ROOT)['whisper_prompt'],vad_filter=False)
-                                retry_segments=list(retry_segments)
+                                retry_segments=self._transcribe(pcm,report,beam_size=5,retry=True)
                             except (RuntimeError,ValueError):
                                 report['times_seconds']['whisper_retry']=round(time.monotonic()-retry_started,3)
                                 report['stt_retry_used']=True
@@ -426,5 +434,7 @@ class Engine:
                 self.speech_worker.close()
             from codex_session import close
             close()
+            from claude_backend import close as close_claude
+            close_claude()
             from openai_api_backend import close as close_api
             close_api()

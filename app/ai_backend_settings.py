@@ -4,6 +4,8 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 DEFAULT_MODEL='gpt-6.2-sol'
+# Claude Code aliases always resolve to the newest model of each family.
+CLAUDE_MODELS=('haiku','sonnet','opus')
 
 def shared_root(root):
  root=Path(root);path=root/'assistant_backend.json'
@@ -32,6 +34,19 @@ def credentials(root,backend=None):
 def config(root,backend=None):
  value=_read(shared_root(root)/'assistant_backend.json',{});backend=backend or value.get('backend','codex');provider=api_provider(backend);options=value.get(provider,{})
  return {'backend':backend,'model':options.get('model',API_DEFAULTS[provider]['model']),'web_search':options.get('web_search',API_DEFAULTS[provider]['web_search']) if provider=='openai' else False}
+
+def claude_model(root):
+ value=_read(shared_root(root)/'assistant_backend.json',{}).get('claude',{}).get('model')
+ return value if value in CLAUDE_MODELS else CLAUDE_MODELS[0]
+
+def claude_check_path(root):return shared_root(root).parent/'runtime/claude_connection_check.json'
+
+def claude_fingerprint(model):return _fingerprint(['claude',model])
+
+def claude_state(root):
+ model=claude_model(root);check=_read(claude_check_path(root),{})
+ ok=check.get('ok') is True and check.get('fingerprint')==claude_fingerprint(model)
+ return {'model':model,'models':list(CLAUDE_MODELS),'connection_check':{'ok':ok,'checked_at':check.get('checked_at')}}
 
 def check_path(root,backend):return shared_root(root).parent/('runtime/'+api_provider(backend)+'_connection_check.json')
 
@@ -81,13 +96,14 @@ def public_state(root):
   profile=config(root,provider);key=credentials(root,provider);environment_keys[provider]=key
   from api_provider_errors import last_error
   profiles[provider]={**profile,'last_error':last_error(root,provider),'api_key_saved':bool(stored.get(credential_name(provider))),'api_key_configured':bool(key),'api_key_source':'file' if stored.get(credential_name(provider)) else 'environment' if key else None,'connection_check':connection_check(root,profile,key,connection)}
- revision=_fingerprint({'config':options,'providers':{k:config(root,k) for k in API_DEFAULTS},'secret':stored,'environment_keys':environment_keys,'connection':connection,'cli_model':cli_model(root)})
+ claude=claude_state(root);stt=_read(shared_root(root)/'assistant_backend.json',{}).get('stt',{}).get('provider','local')
+ revision=_fingerprint({'claude_model':claude['model'],'stt':stt,'config':options,'providers':{k:config(root,k) for k in API_DEFAULTS},'secret':stored,'environment_keys':environment_keys,'connection':connection,'cli_model':cli_model(root)})
  active=profiles[api_provider(options['backend'])]
  mcp_check=_read(shared_root(root).parent/'runtime/mcp_connection_check.json',{})
  if not mcp_ready or mcp_check.get('fingerprint')!=_fingerprint(connection):mcp_check={}
  mcp_check={k:mcp_check[k] for k in ('ok','checked_at') if k in mcp_check}
- return {**options,'cli_model':cli_model(root),'providers':profiles,'mcp_connection_check':mcp_check,'revision':revision,'api_key_configured':active['api_key_configured'],'api_key_source':active['api_key_source'],
-  'mcp_configured':mcp_ready,'mcp_source':source,'dependencies_ready':dependencies,'connection_check':active['connection_check']}
+ return {**options,'claude':claude,'stt':{'provider':stt,'api_key_saved':bool(stored.get('groq_api_key'))},'cli_model':cli_model(root),'providers':profiles,'mcp_connection_check':mcp_check,'revision':revision,'api_key_configured':active['api_key_configured'],'api_key_source':active['api_key_source'],
+  'mcp_configured':mcp_ready,'mcp_source':source,'dependencies_ready':dependencies,'connection_check':claude['connection_check'] if options['backend']=='claude' else active['connection_check']}
 
 
 def _write(path,value,private=False):
@@ -99,8 +115,20 @@ def _write(path,value,private=False):
   if private:os.chmod(path,0o600)
  finally:pending.unlink(missing_ok=True)
 
+def save_claude(root,data):
+ from speaker_settings import config_lock
+ from claude_backend import check_connection
+ if set(data)-{'expected_revision','backend','claude_model'} or not isinstance(data.get('expected_revision'),str):raise ValueError('Nieprawidłowe ustawienia backendu AI.')
+ model=data.get('claude_model',claude_model(root));checked=check_connection(root,model)
+ with config_lock(shared_root(root)):
+  if public_state(root)['revision']!=data['expected_revision']:raise ValueError('Ustawienia AI zmieniły się. Odśwież panel przed zapisem.')
+  path=shared_root(root)/'assistant_backend.json';raw=_read(path,{});raw.update(backend='claude',claude={'model':model})
+  _write(path,raw);_write(claude_check_path(root),checked)
+ return public_state(root)
+
 def save(root,data):
  from speaker_settings import config_lock
+ if isinstance(data,dict) and data.get('backend')=='claude':return save_claude(root,data)
  if not isinstance(data,dict) or set(data)-{'expected_revision','backend','api_provider','cli_model','model','web_search','api_key','clear_api_key','mcp_url','mcp_token'}:raise ValueError('Nieprawidłowe ustawienia backendu AI.')
  expected=data.get('expected_revision')
  if not isinstance(expected,str):raise ValueError('Odśwież ustawienia AI przed zapisem.')
@@ -112,7 +140,7 @@ def save(root,data):
   current=public_state(root)
   if current['revision']!=expected:raise ValueError('Ustawienia AI zmieniły się. Odśwież panel przed zapisem.')
   backend=data.get('backend',config(root)['backend'])
-  if backend not in ('codex','openai','deepseek'):raise ValueError('Wybierz Codex CLI, OpenAI API lub DeepSeek API.')
+  if backend not in ('codex','openai','deepseek'):raise ValueError('Wybierz Codex CLI, Claude Code, OpenAI API lub DeepSeek API.')
   if 'cli_model' in data:
    from agent_preferences import validate
    if backend!='codex':raise ValueError('Model Codex CLI dotyczy połączenia Codex CLI.')
@@ -157,6 +185,12 @@ def save(root,data):
 
 
 def check(root):
+ if config(root)['backend']=='claude':
+  from claude_backend import check_connection as check_claude
+  try:result=check_claude(root,claude_model(root))
+  except ValueError:claude_check_path(root).unlink(missing_ok=True);raise
+  _write(claude_check_path(root),result)
+  return public_state(root)
  from openai_api_backend import check_connection
  result=check_connection(root)
  _write(check_path(root,config(root)['backend']),result)
