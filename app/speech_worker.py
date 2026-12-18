@@ -13,7 +13,8 @@ class SpeechWorker:
     def __new__(cls):
         if os.name != 'nt':
             from piper_worker import PiperSpeechWorker
-            return PiperSpeechWorker()
+            from cloud_tts import CloudSpeechWorker
+            return CloudSpeechWorker(PiperSpeechWorker())
         return super().__new__(cls)
 
     def warm(self):

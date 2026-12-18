@@ -182,3 +182,9 @@ Questions use your Claude plan limits. `ANTHROPIC_API_KEY` is deliberately ignor
 In **Speech and rooms → Voice → Speech to text**, choose **Groq API**, paste a key from the [Groq console](https://console.groq.com/keys) and save. The choice applies to all speakers. Recognition uses `whisper-large-v3-turbo`, and `whisper-large-v3` when an utterance is retried.
 
 The local Whisper model is still required: it takes over when Groq does not respond. After an error, Groq is skipped for 60 seconds.
+
+## Cloud voice with Azure
+
+In **Speech and rooms → Cloud voice**, choose **Azure Speech**, select the region of your Azure Speech resource, enter a voice such as `pl-PL-ZofiaNeural`, `pl-PL-AgnieszkaNeural` or `pl-PL-MarekNeural`, paste the resource key and save. Saving checks the key and that the voice exists in that region. The choice applies to all speakers; speaking speed follows the Piper setting.
+
+Answers are synthesized as 24 kHz WAV by Azure neural voices. The local Piper voice is still required: it speaks when Azure does not respond. After an error, Azure is skipped for 60 seconds. The free Azure tier (F0) includes 0.5 million characters per month.

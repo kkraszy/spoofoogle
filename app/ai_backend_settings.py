@@ -97,12 +97,14 @@ def public_state(root):
   from api_provider_errors import last_error
   profiles[provider]={**profile,'last_error':last_error(root,provider),'api_key_saved':bool(stored.get(credential_name(provider))),'api_key_configured':bool(key),'api_key_source':'file' if stored.get(credential_name(provider)) else 'environment' if key else None,'connection_check':connection_check(root,profile,key,connection)}
  claude=claude_state(root);stt=_read(shared_root(root)/'assistant_backend.json',{}).get('stt',{}).get('provider','local')
- revision=_fingerprint({'claude_model':claude['model'],'stt':stt,'config':options,'providers':{k:config(root,k) for k in API_DEFAULTS},'secret':stored,'environment_keys':environment_keys,'connection':connection,'cli_model':cli_model(root)})
+ from cloud_tts import settings as tts_settings,SUGGESTED_VOICES,REGIONS
+ tts=tts_settings(root)
+ revision=_fingerprint({'claude_model':claude['model'],'stt':stt,'tts':tts,'config':options,'providers':{k:config(root,k) for k in API_DEFAULTS},'secret':stored,'environment_keys':environment_keys,'connection':connection,'cli_model':cli_model(root)})
  active=profiles[api_provider(options['backend'])]
  mcp_check=_read(shared_root(root).parent/'runtime/mcp_connection_check.json',{})
  if not mcp_ready or mcp_check.get('fingerprint')!=_fingerprint(connection):mcp_check={}
  mcp_check={k:mcp_check[k] for k in ('ok','checked_at') if k in mcp_check}
- return {**options,'claude':claude,'stt':{'provider':stt,'api_key_saved':bool(stored.get('groq_api_key'))},'cli_model':cli_model(root),'providers':profiles,'mcp_connection_check':mcp_check,'revision':revision,'api_key_configured':active['api_key_configured'],'api_key_source':active['api_key_source'],
+ return {**options,'claude':claude,'stt':{'provider':stt,'api_key_saved':bool(stored.get('groq_api_key'))},'tts':{**tts,'api_key_saved':bool(stored.get('azure_speech_key')),'regions':list(REGIONS),'suggested_voices':list(SUGGESTED_VOICES)},'cli_model':cli_model(root),'providers':profiles,'mcp_connection_check':mcp_check,'revision':revision,'api_key_configured':active['api_key_configured'],'api_key_source':active['api_key_source'],
   'mcp_configured':mcp_ready,'mcp_source':source,'dependencies_ready':dependencies,'connection_check':claude['connection_check'] if options['backend']=='claude' else active['connection_check']}
 
 

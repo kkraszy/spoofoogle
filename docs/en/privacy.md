@@ -39,4 +39,4 @@ Assistant instruction overrides, household facts, local room mappings and langua
 
 Six-hour transcript retention applies to the live transcript logs, not to an older private backup copy. Backup copies are not automatically pruned. Review completed backups before removing ones no longer needed; never remove a pending transaction or an environment used by `.venv`. [Update recovery and retention](updates.md).
 
-If you choose Groq for speech recognition, the recording of every question, including your voice, is sent to Groq. Claude Code receives the recognized text, conversation, configured context and HA tool results, like the other AI backends. Both options are off by default.
+If you choose Groq for speech recognition, the recording of every question, including your voice, is sent to Groq. Claude Code receives the recognized text, conversation, configured context and HA tool results, like the other AI backends. Both options are off by default. If you choose Azure for the voice, the text of every answer is sent to Microsoft Azure; this is also off by default.

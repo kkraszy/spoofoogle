@@ -182,3 +182,9 @@ Pytania korzystają z limitów abonamentu Claude. Zmienna `ANTHROPIC_API_KEY` je
 W **Mowa i pokoje → Głos → Zamiana mowy na tekst** wybierz **Groq API**, wklej klucz z [konsoli Groq](https://console.groq.com/keys) i zapisz. Wybór dotyczy wszystkich głośników. Używany jest model `whisper-large-v3-turbo`, a przy ponownej próbie rozpoznania `whisper-large-v3`.
 
 Lokalny model Whisper nadal jest potrzebny: przejmuje rozpoznawanie, gdy Groq nie odpowiada. Po błędzie Groq jest pomijany przez 60 sekund.
+
+## Głos z chmury Azure
+
+W **Mowa i pokoje → Głos z chmury** wybierz **Azure Speech**, region swojego zasobu Azure Speech, wpisz głos, np. `pl-PL-ZofiaNeural`, `pl-PL-AgnieszkaNeural` lub `pl-PL-MarekNeural`, wklej klucz zasobu i zapisz. Zapis sprawdza klucz oraz dostępność głosu w tym regionie. Wybór dotyczy wszystkich głośników; prędkość mowy jest taka jak dla Pipera.
+
+Odpowiedzi są syntezowane przez neuronowe głosy Azure jako WAV 24 kHz. Lokalny głos Pipera nadal jest potrzebny: mówi, gdy Azure nie odpowiada. Po błędzie Azure jest pomijany przez 60 sekund. Darmowy plan Azure (F0) obejmuje 0,5 mln znaków miesięcznie.

@@ -238,6 +238,12 @@ class Handler(BaseHTTPRequestHandler):
                 return self.reply(200,{'ai_backend':save(self.server.root,data)})
             except ValueError as error:return self.reply(400,{'error':str(error)})
             except Exception:return self.reply(500,{'error':'Nie udało się potwierdzić ustawień rozpoznawania mowy.'})
+        if path=='/api/tts':
+            try:
+                from cloud_tts import save
+                return self.reply(200,{'ai_backend':save(self.server.root,data)})
+            except ValueError as error:return self.reply(400,{'error':str(error)})
+            except Exception:return self.reply(500,{'error':'Nie udało się potwierdzić ustawień głosu.'})
         if path in ('/api/ai','/api/ai/check'):
             try:
                 from ai_backend_settings import save,check

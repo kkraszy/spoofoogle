@@ -55,7 +55,10 @@ class PiperTests(unittest.TestCase):
         with patch.object(speech_worker,'os',SimpleNamespace(name='posix')),patch.dict(
                 sys.modules,{'piper_worker':SimpleNamespace(PiperSpeechWorker=factory)}),patch.object(
                 speech_worker.subprocess,'Popen',side_effect=AssertionError('No PowerShell')):
-            self.assertIs(speech_worker.SpeechWorker(),factory.return_value)
+            worker=speech_worker.SpeechWorker()
+        # Piper stays the local voice behind the optional Azure cloud voice.
+        from cloud_tts import CloudSpeechWorker
+        self.assertIsInstance(worker,CloudSpeechWorker);self.assertIs(worker.local,factory.return_value)
 
     def test_tuning_is_scoped_to_voice_session(self):
         ort=Mock();factory=Mock()

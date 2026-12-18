@@ -96,8 +96,8 @@
   },
   {
     "path": "app/ai_backend_settings.py",
-    "bytes": 12859,
-    "sha256": "5fb0292e8bc624b3fbbe3499fd87c5bd192e8a2f9ef181d2e8a0c9f46fccc6f9"
+    "bytes": 13099,
+    "sha256": "08ad21c4244fb214bf9640fec8b7ff1f9b7180d9ea005adf1d9147059d786505"
   },
   {
     "path": "app/api_model_catalog.py",
@@ -355,6 +355,11 @@
     "sha256": "4c2ae4f5f81c913888634b13309b40616d8ebae43b7e93fc45bdb0c8adfe0eb7"
   },
   {
+    "path": "app/cloud_tts.py",
+    "bytes": 7256,
+    "sha256": "83202d5ccd1567e1f8b4f9ae466d581b0477cd0fd538724c337c4287aae6df55"
+  },
+  {
     "path": "app/codex_auth.py",
     "bytes": 12142,
     "sha256": "270e4f3dae587df6779760fa541b2167de78076b796dd3d642b71f175595bd6a"
@@ -376,8 +381,8 @@
   },
   {
     "path": "app/configuration_contract.py",
-    "bytes": 6449,
-    "sha256": "c3ba21c6380ed15dcf308ec090a3f2cd3ac9c7f8841e0fd35b316755cd81f483"
+    "bytes": 6464,
+    "sha256": "65d2d0c8ac1afdb0f34a6c7acb34b503a6056e63eb973b8f1335de69b6940a05"
   },
   {
     "path": "app/configuration_transaction.py",
@@ -421,8 +426,8 @@
   },
   {
     "path": "app/device_agent_process.py",
-    "bytes": 4114,
-    "sha256": "965d34ac19659e3c65713842b52f81c9f912f2618662c9b96a4272a02da8f4b2"
+    "bytes": 4167,
+    "sha256": "425449ee8d5266a0f3bfde9b1cb1924bff6d9a312b282b7e919189f683f46edf"
   },
   {
     "path": "app/device_agent_protocol.py",
@@ -556,8 +561,8 @@
   },
   {
     "path": "app/locales/ui.en.json",
-    "bytes": 162865,
-    "sha256": "23b1708a395c1057f0033b8d90a2e0bbf193e3e02448b18e5b673b10582a9848"
+    "bytes": 165057,
+    "sha256": "7291891fd98d55164776fa62c9ebbdc73b8c17f5820e6f5351f7f9c580e3bf11"
   },
   {
     "path": "app/managed_oauth_capture.py",
@@ -616,8 +621,8 @@
   },
   {
     "path": "app/offline_bot.py",
-    "bytes": 11321,
-    "sha256": "ea0679f077c15448d54d9d0ac02839755accbb600a9b168b4781bf78db844bef"
+    "bytes": 11377,
+    "sha256": "5fdc359e963ef6e5a7bd973f25c15e1cfcc8c3375afa840f8d77d7c6d5c650fb"
   },
   {
     "path": "app/openai_api_backend.py",
@@ -641,8 +646,8 @@
   },
   {
     "path": "app/panel/app.js",
-    "bytes": 164074,
-    "sha256": "5f01e2e9329ec70e572328dba2b1b30d6b69bbe3ec321eeaf4e7b42641d098c1"
+    "bytes": 167134,
+    "sha256": "7b69397e3f373f70d26d90b190c7b05be7133492670b9daa896429690216bb9e"
   },
   {
     "path": "app/panel/favicon.svg",
@@ -656,8 +661,8 @@
   },
   {
     "path": "app/panel/i18n_catalog.js",
-    "bytes": 156548,
-    "sha256": "4480ef91e3550099fee60c5e827dafa47745a50c64ec51ba7f493513107c31b0"
+    "bytes": 158644,
+    "sha256": "0a3f97477dcec0455c2c4f0b8856f69443575e0cebdada575db56332ca1b735d"
   },
   {
     "path": "app/panel/index.html",
@@ -696,8 +701,8 @@
   },
   {
     "path": "app/panel_server.py",
-    "bytes": 25625,
-    "sha256": "7212dc065009c4fecd629c7ccc0df29ac3076c7e6238dd364dbd0e6c35234a7c"
+    "bytes": 25990,
+    "sha256": "227b921be9574156f24da20a20a8fcd29e9f0fe02090a3368c447e9d7712f156"
   },
   {
     "path": "app/piper_catalog.json",
@@ -931,8 +936,8 @@
   },
   {
     "path": "app/speech_worker.py",
-    "bytes": 2479,
-    "sha256": "f27f1021618cab6c95e8635b1261cf585451b2388f7cdaae2aac3ee7cb0a988f"
+    "bytes": 2550,
+    "sha256": "9057ceb6142cfececfda5f47652c4de702d1b342d335c27d55dfd5e5985d430f"
   },
   {
     "path": "app/streaming_voice_activity.py",
@@ -1166,8 +1171,8 @@
   },
   {
     "path": "docs/en/configuration.md",
-    "bytes": 26364,
-    "sha256": "df634c439f95e742bb9f1bccf3aec787e42574c1a9224f29dc09d7969e91c6c0"
+    "bytes": 27033,
+    "sha256": "c1d670e4592f2e066cd894f3c5d1daec286d0a5b5359e7561dc6e8c79b210c56"
   },
   {
     "path": "docs/en/development.md",
@@ -1186,8 +1191,8 @@
   },
   {
     "path": "docs/en/privacy.md",
-    "bytes": 5108,
-    "sha256": "458e0b95bbcba70cdbb38f73e4bb9da4abbcc993de42d2804c39830a1440351c"
+    "bytes": 5225,
+    "sha256": "1dfdeba2f3fe39119e773b13ce31bc39be26846f6aa7ff48a69f0ee09e8be896"
   },
   {
     "path": "docs/en/releases/0.8.0-alpha.3.md",
@@ -1226,8 +1231,8 @@
   },
   {
     "path": "docs/pl/configuration.md",
-    "bytes": 27455,
-    "sha256": "08d0608be3725bc54649b57a286ba292abbef5cce4b8e060279f5de4958ef378"
+    "bytes": 28106,
+    "sha256": "2b60cf156051d4bb6125199be1bad494326113699b4d9334af2834c78d4065a9"
   },
   {
     "path": "docs/pl/development.md",
@@ -1246,8 +1251,8 @@
   },
   {
     "path": "docs/pl/privacy.md",
-    "bytes": 5240,
-    "sha256": "3b61620bcb00406f67936530ef138ac06a0457d9567f93bc645501b470b3cfdf"
+    "bytes": 5373,
+    "sha256": "2c5c20b91085449b5cd5bc52428213c1fa82de512c742922d5abc67dbd791579"
   },
   {
     "path": "docs/pl/releases/0.8.0-alpha.3.md",
@@ -1478,6 +1483,11 @@
     "path": "tests/test_cloud_stt.py",
     "bytes": 4836,
     "sha256": "613da12a0e4d3fb37eb06b2809ae8a0926f127db8ccd36911a2640e0776d2be8"
+  },
+  {
+    "path": "tests/test_cloud_tts.py",
+    "bytes": 7039,
+    "sha256": "3ab0c42db4a0fed22a0a8ba362480863b3f4779bbb5b554762bf78a2b82925ec"
   },
   {
     "path": "tests/test_codex_auth.py",
@@ -1776,8 +1786,8 @@
   },
   {
     "path": "tests/test_piper_worker.py",
-    "bytes": 7067,
-    "sha256": "d2fdfd82ca4abca8ffae3259f34410c644f2f90ebf58e3109b9d8e38a5f0868b"
+    "bytes": 7268,
+    "sha256": "15b3bae2cbf72d68eefee801df85cac6f74cb998d82492dc1945256248a78106"
   },
   {
     "path": "tests/test_privacy.py",

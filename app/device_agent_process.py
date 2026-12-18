@@ -69,7 +69,8 @@ def main():
  from egress_policy import EgressPolicy
  backend=json.loads((root/'assistant_backend.json').read_text()).get('backend','codex')
  from network_environment import load as load_network
- EgressPolicy(lan=load_network(root)['subnet'],api_host={'codex':'localhost','claude':'localhost','openai':'api.openai.com','deepseek':'api.deepseek.com'}[backend],extra_api_hosts=('api.openai.com','api.deepseek.com','api.groq.com')).install()
+ from cloud_tts import HOSTS as TTS_HOSTS
+ EgressPolicy(lan=load_network(root)['subnet'],api_host={'codex':'localhost','claude':'localhost','openai':'api.openai.com','deepseek':'api.deepseek.com'}[backend],extra_api_hosts=('api.openai.com','api.deepseek.com','api.groq.com',*TTS_HOSTS)).install()
  from native_engine import Engine
  engine=Engine()
  send({'type':'ready'})

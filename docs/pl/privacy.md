@@ -39,4 +39,4 @@ Własne instrukcje asystenta, fakty o domu, mapowania lokalnych pokoi i edycje k
 
 Retencja transkrypcji wynosząca sześć godzin dotyczy bieżących logów, a nie wcześniejszej prywatnej kopii. Kopie nie są automatycznie usuwane. Przed usunięciem niepotrzebnych kopii sprawdź, czy operacja została zakończona; nigdy nie usuwaj niedokończonej transakcji ani środowiska używanego przez `.venv`. [Odzyskiwanie i przechowywanie kopii](updates.md).
 
-Jeśli wybierzesz Groq do rozpoznawania mowy, nagranie każdego pytania (z głosem) jest wysyłane do Groq. Claude Code otrzymuje rozpoznany tekst, rozmowę, skonfigurowany kontekst i wyniki narzędzi HA, tak jak pozostałe backendy AI. Obie opcje są domyślnie wyłączone.
+Jeśli wybierzesz Groq do rozpoznawania mowy, nagranie każdego pytania (z głosem) jest wysyłane do Groq. Claude Code otrzymuje rozpoznany tekst, rozmowę, skonfigurowany kontekst i wyniki narzędzi HA, tak jak pozostałe backendy AI. Obie opcje są domyślnie wyłączone. Jeśli wybierzesz głos Azure, tekst każdej odpowiedzi jest wysyłany do Microsoft Azure; to również jest domyślnie wyłączone.
