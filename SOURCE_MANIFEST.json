@@ -916,8 +916,8 @@
   },
   {
     "path": "app/speech_pipeline.py",
-    "bytes": 5849,
-    "sha256": "f9f00ceffd9abb291c64db70ae9f9c387f9757ff4a7fae2c522b3b6de97bf8c9"
+    "bytes": 6049,
+    "sha256": "fee4567286a3a01e67819bbec848fa074b7414021a4c72d1f8bcd6129b5eaa8b"
   },
   {
     "path": "app/speech_preferences.py",
@@ -1996,8 +1996,8 @@
   },
   {
     "path": "tests/test_unresolved_actions.py",
-    "bytes": 1571,
-    "sha256": "5de70a047ad0898190139efb4aca2423324e7b1597f64cd7804b69ae5c2358b6"
+    "bytes": 2493,
+    "sha256": "345c5e43407b79405dae7b3cd73eaeec55bb8908e2651332aec09af75e1d4e7a"
   },
   {
     "path": "tests/test_utterance_claim.py",

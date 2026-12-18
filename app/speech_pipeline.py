@@ -87,10 +87,13 @@ def answer(question, history=None, retry_transcription=None):
                 if timer_response is not None:return timer_response
                 local_response=handle(question,history=history,root=ROOT)
                 if local_response is not None:return local_response
-    if outcome.get('route')=='fallback' and short_unresolved_action(question,recognition_language(ROOT)):
-        return system_message(ROOT,'command_unrecognized')
     path=ROOT/'assistant_backend.json'
     backend=json.loads(path.read_text(encoding='utf-8-sig')).get('backend','deepseek') if path.exists() else 'deepseek'
+    # Claude resolves misheard device names ("logetę" -> roleta) and follows the
+    # house rules (e.g. password-protected unlocking), so it gets these commands.
+    if (backend!='claude' and outcome.get('route')=='fallback'
+            and short_unresolved_action(question,recognition_language(ROOT))):
+        return system_message(ROOT,'command_unrecognized')
     if backend=='openai':
         from openai_api_backend import answer as api_answer
         return api_answer(question,history=history)
